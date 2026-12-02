@@ -35,3 +35,15 @@ def test_manual_page_input_opens_selected_page(overall_rating_page, page_number)
     overall_rating_page.open()
     pagination.go_to_page(page_number)
     expect(pagination.page_info).to_contain_text(f'page {page_number} of 5')
+
+@pytest.mark.xfail(raises=AssertionError, reason="BUG-010: boundary pages 1 and 5 are not opened by manual input")
+@pytest.mark.parametrize('page_number', [1,5])
+def test_manual_input_of_boundary_page_opens_it(overall_rating_page, page_number):
+    pagination = overall_rating_page.pagination
+    overall_rating_page.open()
+    pagination.go_to_page(3)
+    expect(pagination.page_info).to_contain_text('page 3 of 5')
+    pagination.go_to_page(page_number)
+    expect(pagination.page_info).to_contain_text(f'page {page_number} of 5')
+
+
