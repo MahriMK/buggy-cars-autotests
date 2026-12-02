@@ -64,3 +64,12 @@ def test_manual_input_above_range_opens_last_page(overall_rating_page):
     pagination.go_to_page(22)
     expect(pagination.page_info).to_contain_text('page 5 of 5')
 
+@pytest.mark.xfail(raises=AssertionError, reason="BUG-013: Next after manual input opens a wrong page (31 instead of 4)")
+def test_next_after_manual_input_opens_next_page(overall_rating_page):
+    pagination = overall_rating_page.pagination
+    overall_rating_page.open()
+    pagination.go_to_page(3)
+    expect(pagination.page_info).to_contain_text('page 3 of 5')
+    pagination.next()
+    expect(pagination.page_info).to_contain_text("page 4 of 5")
+
