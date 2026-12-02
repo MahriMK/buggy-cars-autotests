@@ -73,3 +73,12 @@ def test_next_after_manual_input_opens_next_page(overall_rating_page):
     pagination.next()
     expect(pagination.page_info).to_contain_text("page 4 of 5")
 
+@pytest.mark.parametrize('value', ['abc', '@#', ''], ids=['letters', 'special-chars', ''])
+def test_manual_input_of_invalid_value_keeps_current_page(overall_rating_page, value):
+    pagination = overall_rating_page.pagination
+    overall_rating_page.open()
+    pagination.go_to_page(3)
+    expect(pagination.page_info).to_contain_text("page 3 of 5")
+    pagination.go_to_page(value)
+    expect(pagination.page_info).to_contain_text('page 3 of 5')
+
