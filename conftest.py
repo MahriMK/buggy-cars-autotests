@@ -6,6 +6,7 @@ from pages.register_page import RegisterPage
 from pages.home_page import HomePage
 from pages.overall_rating_page import OverallRatingPage
 from components.header import Header
+from pages.make_page import MakePage
 
 
 
@@ -57,3 +58,7 @@ def header(page):
 @pytest.fixture
 def overall_rating_page(page):
     return OverallRatingPage(page)
+
+@pytest.fixture
+def make_page(page):
+    return MakePage(page)
