@@ -10,8 +10,8 @@ def test_logo_click_opens_home_page(page, header, path):
     header.logo.click()
     expect(page).to_have_url('/')
 
-@pytest.mark.xfail(reason="BUG-008: logo on Popular Make page does not open the home page")
-def test_logo_click_on_popular_make_opens_home_page(page, header, path):
-    page.goto(path)
+@pytest.mark.xfail(raises=AssertionError, reason="BUG-008: logo on Popular Make page does not open the home page")
+def test_logo_click_on_popular_make_opens_home_page(page, header):
+    page.goto("/make/ckl2phsabijs71623vk0")
     header.logo.click()
     expect(page).to_have_url('/')

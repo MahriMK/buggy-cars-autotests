@@ -7,7 +7,7 @@ def test_next_button_opens_page_2(overall_rating_page):
     overall_rating_page.pagination.next()
     expect(overall_rating_page.pagination.page_info).to_contain_text('page 2 of 5')
 
-@pytest.mark.xfail(reason='BUG-012: Next button stays active on the last page')
+@pytest.mark.xfail(raises=AssertionError, reason='BUG-012: Next button stays active on the last page')
 def test_next_on_last_page_stays_on_last_page(overall_rating_page):
     pagination = overall_rating_page.pagination
     overall_rating_page.open()
