@@ -54,3 +54,16 @@ def test_login_with_both_fields_empty_is_blocked(home_page, test_data):
     home_page.open()
     home_page.header.login("", "")
     expect(home_page.header.login_input).to_have_js_property('validationMessage', BROWSER_REQUIRED_MESSAGE)
+
+def test_login_field_has_placeholder(home_page):
+    home_page.open()
+    expect(home_page.header.login_input).to_have_attribute("placeholder", "Login")
+
+@pytest.mark.xfail(raises=AssertionError, reason="BUG-004: password field has no placeholder")
+def test_password_field_has_placeholder(home_page):
+    home_page.open()
+    expect(home_page.header.password_input).to_have_attribute("placeholde", "Password")
+
+def test_password_field_is_masked(home_page):
+    home_page.open()
+    expect(home_page.header.password_input).to_have_attribute("type", "password")
