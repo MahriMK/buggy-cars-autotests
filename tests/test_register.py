@@ -66,3 +66,10 @@ def test_register_button_disabled_when_required_field_is_empty(
     register_page.open()
     register_page.fill_form(username, first_name, last_name, password, confirm_password)
     expect(register_page.register_button).to_be_disabled()
+
+def test_register_with_spaces_only_login_shows_error(register_page):
+    register_page.open()
+    register_page.fill_form("    ", "Anna", "Smith", "Qwerty123!")
+    register_page.submit()
+    expect(register_page.error_with_text("Value at 'username' failed to satisfy constraint")).to_be_visible()
+    
