@@ -26,6 +26,7 @@ Tests run automatically in GitHub Actions after every `git push`.
 ├── pages/                        # Page Objects: site pages
 │   ├── home_page.py
 │   ├── make_page.py              #   Popular Make page
+│   ├── model_page.py             #   model page (voting)
 │   ├── overall_rating_page.py
 │   └── register_page.py
 ├── tests/
@@ -36,7 +37,8 @@ Tests run automatically in GitHub Actions after every `git push`.
 │   ├── test_login.py             # login, logout, invalid and empty input
 │   ├── test_pagination.py        # pagination
 │   ├── test_register.py          # registration and field validation
-│   └── test_sorting.py           # table sorting
+│   ├── test_sorting.py           # table sorting
+│   └── test_voting.py            # voting (guest)
 ├── conftest.py                   # fixtures
 ├── pytest.ini                    # pytest settings
 └── requirements.txt
@@ -70,15 +72,16 @@ pytest --runxfail                # show known bugs as real failures
 
 ## What is covered
 
-About 70 tests.
+About 77 tests.
 
 - Home page: headings, blocks, header elements, clicks on card image, title, description and free area.
-- Registration: navigation, cancel, existing login, mismatched passwords, invalid passwords (one broken rule per password), empty required fields.
-- Login and logout: profile and logout links, opening the profile, wrong password, unknown login, extra spaces, empty fields, logging out.
+- Registration: navigation, cancel, existing login, mismatched passwords, invalid passwords (one broken rule per password), empty required fields, a login made of spaces.
+- Login and logout: profile and logout links, opening the profile, wrong password, unknown login, extra spaces, empty fields, placeholders, password mask, logging out.
 - Header: logo click on several pages.
 - Pagination: next and previous, manual page input, boundary pages, out-of-range and invalid input, last page.
 - Sorting: all columns on the Overall Rating page, Model and Votes on the Popular Make page.
 - Comments: the View More link.
+- Voting: a guest cannot vote and sees the login message.
 - Browser: cookies, localStorage and sessionStorage, saved login state.
 
 Tests that come from manual test cases carry the case number in their parameters (`TC-016`, `TC-020`, etc.).
@@ -91,6 +94,7 @@ that the test unexpectedly passed, and the mark can be removed.
 
 | Bug | Problem |
 |---|---|
+| BUG-004 | The password field in the login form has no placeholder |
 | BUG-005, 006, 007 | Card title, description and free area are not links |
 | BUG-008 | Logo on the Popular Make page does not open the home page |
 | BUG-010 | Manual input of the boundary pages 1 and 5 does nothing |
@@ -104,7 +108,7 @@ that the test unexpectedly passed, and the mark can be removed.
 
 - Visual checks (layout, alignment, broken images): better done manually.
 - Sorting by Rank on the Popular Make page: the default order is already correct, so an order check would not catch the bug.
-- Cases that create users or votes on the shared site (successful registration, voting, names made of spaces).
+- Cases that create users or votes on the shared site (successful registration, voting while logged in, names made of spaces, a Cyrillic login).
 - Messages that only exist as browser tooltips are checked through the field state, not the text on the page.
 
 ## Reports and diagnostics
