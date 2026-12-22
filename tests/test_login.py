@@ -62,7 +62,7 @@ def test_login_field_has_placeholder(home_page):
 @pytest.mark.xfail(raises=AssertionError, reason="BUG-004: password field has no placeholder")
 def test_password_field_has_placeholder(home_page):
     home_page.open()
-    expect(home_page.header.password_input).to_have_attribute("placeholde", "Password")
+    expect(home_page.header.password_input).to_have_attribute("placeholder", "Password")
 
 def test_password_field_is_masked(home_page):
     home_page.open()
