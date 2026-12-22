@@ -14,7 +14,8 @@ from pages.model_page import ModelPage
 def test_data():
     return {
         'username': 'user1221',
-        'password': 'johNny123!'
+        'password': 'johNny123!',
+        'first_name': 'John'
     }
 
 

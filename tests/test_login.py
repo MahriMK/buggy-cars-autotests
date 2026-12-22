@@ -14,6 +14,19 @@ def test_logout_shows_login_form_again(logged_in_page, header):
     header.logout()
     expect(header.login_button).to_be_visible()
 
+# TC-022
+def test_first_name_shown_in_header_after_login(logged_in_page, header, test_data):
+    expect(header.greeting).to_have_text(f"Hi, {test_data['first_name']}")
+
+# CH-087
+def test_error_message_disappears_after_successful_login(home_page, test_data):
+    home_page.open()
+    home_page.header.login(test_data['username'], "Wrong123!")
+    expect(home_page.header.invalid_credentials_error).to_be_visible()
+    home_page.header.login(test_data['username'], test_data['password'])
+    expect(home_page.header.logout_link).to_be_visible()
+    expect(home_page.header.invalid_credentials_error).to_be_hidden()
+
 def test_login_with_wrong_password_shows_error(home_page, test_data):
     home_page.open()
     home_page.header.login(test_data['username'], "Wrong123!")
