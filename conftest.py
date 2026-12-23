@@ -8,6 +8,7 @@ from pages.overall_rating_page import OverallRatingPage
 from components.header import Header
 from pages.make_page import MakePage
 from pages.model_page import ModelPage
+from pages.profile_page import ProfilePage
 
 
 @pytest.fixture(scope="session")
@@ -67,3 +68,7 @@ def make_page(page):
 @pytest.fixture
 def model_page(page):
     return ModelPage(page)
+
+@pytest.fixture
+def profile_page(page):
+    return ProfilePage(page)
