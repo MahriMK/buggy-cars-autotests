@@ -4,6 +4,10 @@ on:
   push:
   workflow_dispatch:
 
+concurrency:
+  group: buggy-site-test-accounts
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,6 +27,14 @@ jobs:
         run: playwright install --with-deps chromium
 
       - name: Run tests
+        env:
+          PROFILE_USERNAME: ${{ secrets.PROFILE_USERNAME }}
+          PROFILE_PASSWORD: ${{ secrets.PROFILE_PASSWORD }}
+          PROFILE_FIRST_NAME: ${{ secrets.PROFILE_FIRST_NAME }}
+          PROFILE_LAST_NAME: ${{ secrets.PROFILE_LAST_NAME }}
+          PASSWORD_CHANGE_USERNAME: ${{ secrets.PASSWORD_CHANGE_USERNAME }}
+          PASSWORD_CHANGE_PASSWORD: ${{ secrets.PASSWORD_CHANGE_PASSWORD }}
+          PASSWORD_CHANGE_NEW_PASSWORD: ${{ secrets.PASSWORD_CHANGE_NEW_PASSWORD }}
         run: pytest --html=report.html --self-contained-html
 
       - name: Save test report and failure files

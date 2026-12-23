@@ -1,6 +1,7 @@
 import os
 
 import pytest
+from dotenv import load_dotenv
 from playwright.sync_api import expect
 from pages.register_page import RegisterPage
 from pages.home_page import HomePage
@@ -10,6 +11,8 @@ from pages.make_page import MakePage
 from pages.model_page import ModelPage
 from pages.profile_page import ProfilePage
 
+load_dotenv()
+
 
 @pytest.fixture(scope="session")
 def test_data():
@@ -18,6 +21,35 @@ def test_data():
         'password': 'johNny123!',
         'first_name': 'John'
     }
+
+
+def env_user(**fields):
+    """Read account data from environment variables; skip the test if any of them is missing."""
+    missing = [name for name in fields.values() if not os.environ.get(name)]
+    if missing:
+        pytest.skip(f"Missing environment variables: {', '.join(missing)}")
+    return {key: os.environ[name] for key, name in fields.items()}
+
+
+@pytest.fixture(scope="session")
+def profile_user():
+    """Separate account for profile data tests, so test_data stays untouched."""
+    return env_user(
+        username="PROFILE_USERNAME",
+        password="PROFILE_PASSWORD",
+        first_name="PROFILE_FIRST_NAME",
+        last_name="PROFILE_LAST_NAME",
+    )
+
+
+@pytest.fixture(scope="session")
+def password_change_user():
+    """Separate account for password change tests."""
+    return env_user(
+        username="PASSWORD_CHANGE_USERNAME",
+        password="PASSWORD_CHANGE_PASSWORD",
+        new_password="PASSWORD_CHANGE_NEW_PASSWORD",
+    )
 
 
 def log_in(page, test_data):
