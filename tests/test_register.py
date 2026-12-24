@@ -72,4 +72,30 @@ def test_register_with_spaces_only_login_shows_error(register_page):
     register_page.fill_form("    ", "Anna", "Smith", "Qwerty123!")
     register_page.submit()
     expect(register_page.error_with_text("Value at 'username' failed to satisfy constraint")).to_be_visible()
-    
+
+# CH-063/2
+def test_register_button_disabled_on_empty_form(register_page):
+    register_page.open()
+    expect(register_page.register_button).to_be_disabled()
+
+# CH-063/3
+def test_register_password_fields_are_masked(register_page):
+    register_page.open()
+    expect(register_page.password).to_have_attribute("type", "password")
+    expect(register_page.confirm_password).to_have_attribute("type", "password")
+
+# CH-063/6
+def test_register_form_tab_order(register_page, page):
+    register_page.open()
+    register_page.fill_form("test-tab-order", "Anna", "Smith", "Qwerty123!")
+    register_page.username.focus()
+    for element in [
+        register_page.first_name,
+        register_page.last_name,
+        register_page.password,
+        register_page.confirm_password,
+        register_page.register_button,
+        register_page.cancel_button,
+    ]:
+        page.keyboard.press("Tab")
+        expect(element).to_be_focused()
