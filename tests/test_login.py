@@ -80,3 +80,36 @@ def test_password_field_has_placeholder(home_page):
 def test_password_field_is_masked(home_page):
     home_page.open()
     expect(home_page.header.password_input).to_have_attribute("type", "password")
+
+# CH-091/1
+def test_login_with_enter_key(home_page, test_data):
+    home_page.open()
+    home_page.header.login_input.fill(test_data['username'])
+    home_page.header.password_input.fill(test_data['password'])
+    home_page.header.password_input.press('Enter')
+    expect(home_page.header.logout_link).to_be_visible()
+
+# CH-091/2
+def test_session_is_kept_after_reload(logged_in_page, header, test_data):
+    logged_in_page.reload()
+    expect(header.greeting).to_have_text(f"Hi, {test_data['first_name']}")
+    expect(header.login_button).to_be_hidden()
+
+# CH-091/3
+def test_logout_returns_header_to_guest_state(logged_in_page, header):
+    header.logout()
+    expect(header.login_button).to_be_visible()
+    expect(header.login_input).to_have_value('')
+    expect(header.password_input).to_have_value('')
+    expect(header.register_link).to_be_visible()
+    expect(header.profile_link).to_be_hidden()
+    assert logged_in_page.evaluate("localStorage.getItem('token')") is None
+
+# CH-091/6
+def test_login_form_tab_order(home_page, page):
+    home_page.open()
+    header = home_page.header
+    header.login_input.focus()
+    for element in [header.password_input, header.login_button, header.register_link]:
+        page.keyboard.press('Tab')
+        expect(element).to_be_focused()
