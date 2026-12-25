@@ -66,6 +66,35 @@ def logged_in_page(page, test_data):
     return page
 
 
+def restore_profile_names(page, user):
+    """Put the original first and last name back through the profile form."""
+    profile_page = ProfilePage(page)
+    page.goto("/")
+    # Enter instead of click: a long name can push the Profile link off screen (BUG-028)
+    profile_page.header.profile_link.press("Enter")
+    expect(profile_page.username).to_have_value(user['username'])
+    profile_page.first_name.fill(user['first_name'])
+    profile_page.last_name.fill(user['last_name'])
+    profile_page.save()
+    expect(profile_page.success_message).to_be_visible()
+
+
+@pytest.fixture
+def profile_logged_in_page(page, profile_user):
+    """A page logged in as the profile account, for tests that save nothing."""
+    log_in(page, profile_user)
+    return page
+
+
+@pytest.fixture
+def profile_user_page(page, profile_user):
+    """A page logged in as the profile account; names are restored before and after the test."""
+    log_in(page, profile_user)
+    restore_profile_names(page, profile_user)
+    yield page
+    restore_profile_names(page, profile_user)
+
+
 @pytest.fixture(scope="session")
 def auth_state(browser, base_url, test_data, tmp_path_factory):
     """Log in once and save the session to a temporary file (not stored in the repo)."""
